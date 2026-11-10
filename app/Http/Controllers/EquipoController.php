@@ -14,7 +14,6 @@ class EquipoController extends Controller
             'nombre' => 'required|string|max:255',
             'delegado' => 'required|string|max:255',
         ]);
-
         Equipo::create($request->all());
         return redirect()->back()->with('success', 'Equipo registrado con éxito');
     }
