@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Controllers;
+use App\Models\Torneo;
+use Illuminate\Http\Request;
+
+class TorneoController extends Controller
+{
+    public function index()
+    {
+        $torneos = Torneo::all();
+        return view('torneos.index', compact('torneos'));
+    }
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nombre' => 'required|string|max:255',
+            'categoria' => 'required|string|max:255',
+            'fecha_inicio' => 'required|date',
+        ]);
+        Torneo::create($request->all());
+        return redirect()->back()->with('success', 'Torneo creado con éxito');
+    }
+}
