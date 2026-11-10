@@ -8,7 +8,7 @@
 </head>
 <body>
     <nav class="navbar-custom">
-        <a href="/" class="navbar-brand">🏆 Sistema de Torneos</a>
+        <a href="/" class="navbar-brand"> Sistema de Torneos</a>
         <div>
             <a href="/" style="color: white; margin-right: 15px; text-decoration: none;">Inicio</a>
             <a href="/torneos" style="color: white; text-decoration: none;">Torneos</a>
