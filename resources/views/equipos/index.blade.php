@@ -2,36 +2,58 @@
 
 @section('content')
     <div class="card-custom">
-        <h2>Módulo Principal: Registro de Equipos</h2>
-        <p>Formulario para inscripción de equipos al torneo.</p>
+        <h2>Registro de Equipos</h2>
 
-        <!-- Formulario Estático -->
-        <form style="display: grid; gap: 10px; max-width: 400px; margin-bottom: 2rem;">
-            <input type="text" placeholder="Nombre del Equipo" required>
-            <input type="text" placeholder="Nombre del Delegado" required>
-            <button type="button" class="btn-primary-custom">Inscribir Equipo</button>
+        <!-- Mensaje de éxito -->
+        @if(session('success'))
+            <p style="color: green; font-weight: bold;">{{ session('success') }}</p>
+        @endif
+
+        <!-- Errores de validación -->
+        @if($errors->any())
+            <ul style="color: red;">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
+
+        <!-- Formulario -->
+        <form action="{{ route('equipos.store') }}" method="POST">
+            @csrf
+            <select name="torneo_id">
+                <option value="">Seleccione un torneo</option>
+                @foreach($torneos as $torneo)
+                    <option value="{{ $torneo->id }}">{{ $torneo->nombre }}</option>
+                @endforeach
+            </select>
+
+            <input type="text" name="nombre" placeholder="Nombre del equipo">
+            <input type="text" name="delegado" placeholder="Nombre del delegado">
+            <button type="submit" class="btn-primary-custom">Guardar</button>
         </form>
 
-        <!-- Tabla Estática -->
+        <br>
+
+        <!-- Tabla de datos -->
         <table class="table-custom">
             <thead>
                 <tr>
-                    <th>#</th>
+                    <th>ID</th>
+                    <th>Torneo</th>
                     <th>Equipo</th>
                     <th>Delegado</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Los Halcones FC</td>
-                    <td>Carlos Mendoza</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Deportivo La Unión</td>
-                    <td>Juan Pérez</td>
-                </tr>
+                @foreach($equipos as $equipo)
+                    <tr>
+                        <td>{{ $equipo->id }}</td>
+                        <td>{{ $equipo->torneo->nombre }}</td>
+                        <td>{{ $equipo->nombre }}</td>
+                        <td>{{ $equipo->delegado }}</td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

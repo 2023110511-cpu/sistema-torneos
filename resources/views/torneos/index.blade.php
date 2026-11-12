@@ -3,36 +3,51 @@
 @section('content')
     <div class="card-custom">
         <h2>Gestión de Torneos</h2>
-        <form action="{{ route('torneos.store') }}" method="POST" style="margin-bottom: 2rem;">
+
+        <!-- Mensaje de éxito -->
+        @if(session('success'))
+            <p style="color: green; font-weight: bold;">{{ session('success') }}</p>
+        @endif
+
+        <!-- Errores de validación -->
+        @if($errors->any())
+            <ul style="color: red;">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
+
+        <!-- Formulario -->
+        <form action="{{ route('torneos.store') }}" method="POST">
             @csrf
-            <input type="text" name="nombre" placeholder="Nombre del Torneo" required>
-            <input type="text" name="categoria" placeholder="Categoría" required>
-            <input type="date" name="fecha_inicio" required>
-            <button type="submit" class="btn-primary-custom">Guardar Torneo</button>
+            <input type="text" name="nombre" placeholder="Nombre del torneo">
+            <input type="text" name="categoria" placeholder="Categoría">
+            <input type="date" name="fecha_inicio">
+            <button type="submit" class="btn-primary-custom">Guardar</button>
         </form>
 
+        <br>
+
+        <!-- Tabla de datos -->
         <table class="table-custom">
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Nombre</th>
+                    <th>Torneo</th>
                     <th>Categoría</th>
-                    <th>Estado</th>
+                    <th>Fecha Inicio</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($torneos as $torneo)
+                @foreach($torneos as $torneo)
                     <tr>
                         <td>{{ $torneo->id }}</td>
                         <td>{{ $torneo->nombre }}</td>
                         <td>{{ $torneo->categoria }}</td>
-                        <td><span style="color: green;">{{ $torneo->estado }}</span></td>
+                        <td>{{ $torneo->fecha_inicio }}</td>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="4">No hay torneos registrados.</td>
-                    </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>

@@ -2,9 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Equipo extends Model
 {
-    //
+    use HasFactory;
+
+    protected $fillable = [
+        'torneo_id',
+        'nombre',
+        'delegado',
+    ];
+
+    public function torneo()
+    {
+        return $this->belongsTo(Torneo::class);
+    }
 }

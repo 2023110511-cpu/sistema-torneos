@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Torneo;
 use Illuminate\Http\Request;
 
@@ -11,6 +12,7 @@ class TorneoController extends Controller
         $torneos = Torneo::all();
         return view('torneos.index', compact('torneos'));
     }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -18,7 +20,9 @@ class TorneoController extends Controller
             'categoria' => 'required|string|max:255',
             'fecha_inicio' => 'required|date',
         ]);
-        Torneo::create($request->all());
+
+        Torneo::create($request->only(['nombre', 'categoria', 'fecha_inicio']));
+
         return redirect()->back()->with('success', 'Torneo creado con éxito');
     }
 }
