@@ -3,27 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Torneos</title>
+    <title>Arena Torneos | Gestión Deportiva</title>
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
 </head>
 <body>
     <nav class="navbar-custom">
-        <div style="display: flex; align-items: center; gap: 25px;">
-            <a href="{{ route('torneos.index') }}" class="navbar-brand">Arena Torneos</a>
-            <a href="{{ route('torneos.index') }}" style="color: white; text-decoration: none; font-weight: 600;">Torneos</a>
-            <a href="{{ route('equipos.index') }}" style="color: white; text-decoration: none; font-weight: 600;">Equipos</a>
+        <div style="display: flex; align-items: center;">
+            <a href="{{ route('torneos.index') }}" class="navbar-brand">
+                <span class="logo-badge">PRO</span>
+                Arena Torneos
+            </a>
+            <div class="nav-links">
+                <a href="{{ route('torneos.index') }}" class="nav-link {{ request()->routeIs('torneos.*') ? 'active' : '' }}">
+                    Torneos
+                </a>
+                <a href="{{ route('equipos.index') }}" class="nav-link {{ request()->routeIs('equipos.*') ? 'active' : '' }}">
+                    Equipos
+                </a>
+            </div>
         </div>
 
-        <form method="POST" action="{{ route('logout') }}" style="margin-left: auto;">
-            @csrf
-            <button type="submit" style="background: transparent; border: 1px solid white; color: white; padding: 5px 12px; border-radius: 4px; cursor: pointer;">
-                Cerrar Sesión
-            </button>
-        </form>
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-size: 0.85rem; color: #cbd5e1;">
+                Hola, <strong style="color: #fff;">{{ Auth::user()->name ?? 'Admin' }}</strong>
+            </span>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="btn-logout">Cerrar Sesión</button>
+            </form>
+        </div>
     </nav>
 
-    <main style="padding: 20px;">
+    <main class="container-main">
         @yield('content')
     </main>
+
+    <footer class="footer-custom">
+        Sistema de Gestión de Torneos Deportivos © {{ date('Y') }} — Ingeniería de Sistemas UDH
+    </footer>
 </body>
 </html>
