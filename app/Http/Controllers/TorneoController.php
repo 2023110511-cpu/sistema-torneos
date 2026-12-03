@@ -8,14 +8,14 @@ use Illuminate\Http\Request;
 class TorneoController extends Controller
 {
     /**
-     * Muestra el listado de todos los torneos registrados en la base de datos.
+     * Muestra el listado de todos los torneos registrados en la base de datos
+     * junto con el conteo de sus equipos y partidos asociados.
      *
      * @return \Illuminate\View\View
      */
-
     public function index()
     {
-        $torneos = Torneo::all();
+        $torneos = Torneo::with(['equipos', 'partidos'])->get();
         return view('torneos.index', compact('torneos'));
     }
 
@@ -25,7 +25,6 @@ class TorneoController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-
     public function store(Request $request)
     {
         $request->validate([
