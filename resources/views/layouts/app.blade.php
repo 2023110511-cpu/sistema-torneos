@@ -20,6 +20,9 @@
                 <a href="{{ route('equipos.index') }}" class="nav-link {{ request()->routeIs('equipos.*') ? 'active' : '' }}">
                     Equipos
                 </a>
+                <a href="{{ route('partidos.index') }}" class="nav-link {{ request()->routeIs('partidos.*') ? 'active' : '' }}">
+                    Partidos y Posiciones
+                </a>
             </div>
         </div>
 
